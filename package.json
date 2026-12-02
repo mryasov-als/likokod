@@ -1,8 +1,19 @@
 {
   "name": "likokod",
-  "version": "3.0.0",
-  "private": true,
+  "version": "3.0.1",
+  "description": "Генератор SVG-аватарок по ключу с экспортом PNG в браузере.",
+  "license": "(0BSD AND CC0-1.0)",
+  "homepage": "https://mryasov-als.github.io/likokod/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/mryasov-als/likokod.git"
+  },
   "type": "module",
+  "exports": "./likokod.mjs",
+  "files": [
+    "likokod.mjs",
+    "LICENSE-ARTWORK"
+  ],
   "scripts": {
     "build": "node scripts/build.mjs",
     "test": "node --test tests/engine.test.mjs",

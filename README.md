@@ -4,13 +4,39 @@
 
 **[Открыть демо](https://mryasov-als.github.io/likokod/)**
 
-![Примеры аватарок из каталога](preview.png)
+![Примеры аватарок из каталога](https://raw.githubusercontent.com/mryasov-als/likokod/v3.0.0/preview.png)
 
 ## Демо
 
 Откройте `index.html` в браузере. В каталоге есть поиск по названию и фильтр по семейству. Предпросмотр, каталог и скачивание SVG и PNG работают без сервера и интернета.
 
 ## Примеры использования
+
+### Установка через npm
+
+```sh
+npm install likokod
+```
+
+В Node.js и проектах со сборщиком импортируйте функции по имени пакета.
+
+```js
+import { generateAvatar, listCharacters, listFamilies } from 'likokod'
+
+const svg = generateAvatar({
+  seed: 'user-42',
+  character: 'triceratops',
+  mood: 'wink',
+  palette: 'lime',
+  frame: 'circle',
+  size: 128
+})
+
+const dinosaurs = listCharacters('dino')
+const families = listFamilies()
+```
+
+`generateAvatar()` возвращает SVG-строку, а `createAvatar()` добавляет имя персонажа и выбранные настройки. Один ключ с одинаковыми настройками даёт тот же SVG в пределах версии генератора.
 
 ### В браузере через обычный `<script>`
 
@@ -30,39 +56,15 @@
 
 ### В браузере через CDN
 
-Этот адрес станет доступен, когда `likokod.js` будет опубликован на GitHub под тегом `v3.0.0`. [Формат ссылок jsDelivr для GitHub](https://github.com/jsdelivr/jsdelivr#github)
+Подключите скрипт напрямую через jsDelivr. [Формат ссылок jsDelivr для GitHub](https://github.com/jsdelivr/jsdelivr#github)
 
 ```html
 <script src="https://cdn.jsdelivr.net/gh/mryasov-als/likokod@v3.0.0/likokod.js"></script>
 ```
 
-### SVG по ключу
+### SVG через браузерный модуль
 
-Если пользуетесь `import`, скопируйте `likokod.mjs` в свой проект. Генерация SVG работает в браузере и Node.js без зависимостей.
-
-В браузере выполняйте примеры с `import` внутри `<script type="module">` и открывайте страницу через HTTP(S), например с локального статического сервера.
-
-```js
-import { generateAvatar, listCharacters, listFamilies } from './likokod.mjs'
-
-const svg = generateAvatar({
-  seed: 'user-42',
-  character: 'triceratops',
-  mood: 'wink',
-  palette: 'lime',
-  frame: 'circle',
-  size: 128
-})
-
-const dinosaurs = listCharacters('dino')
-const families = listFamilies()
-```
-
-`generateAvatar()` возвращает SVG-строку, а `createAvatar()` добавляет имя персонажа и выбранные настройки. Один ключ с одинаковыми настройками даёт тот же SVG в пределах версии генератора.
-
-### SVG прямо на странице
-
-Добавьте в страницу `<img id="avatar" alt="Аватар пользователя">` и запустите этот код в браузерном модуле. В этом примере генератор сам выбирает персонажа из семейства роботов.
+При прямом подключении браузерного модуля положите `likokod.mjs` рядом со страницей. Добавьте `<img id="avatar" alt="Аватар пользователя">`, выполните код внутри `<script type="module">` и откройте страницу через HTTP(S), например с локального статического сервера.
 
 ```js
 import { generateAvatar } from './likokod.mjs'
@@ -78,8 +80,10 @@ document.querySelector('#avatar').src =
 
 Для экспорта PNG на странице с CSP достаточно разрешить `blob:` в `img-src`. Разрешённый в `img-src` `data:` служит запасным вариантом.
 
+При прямом подключении браузерного модуля используйте в импорте путь `./likokod.mjs`.
+
 ```js
-import { generateAvatarPng } from './likokod.mjs'
+import { generateAvatarPng } from 'likokod'
 
 const png = await generateAvatarPng({
   seed: 'user-42',
@@ -91,16 +95,16 @@ const bytes = await png.arrayBuffer()
 
 ### SVG и PNG в Node.js
 
-Установите `@resvg/resvg-js` в проект, где вы хотите сохранять PNG. Пример ниже можно сохранить в `example.mjs` рядом с `likokod.mjs` и запустить через `node example.mjs`.
+Установите генератор и рендерер SVG. Сохраните пример в `example.mjs` и запустите `node example.mjs`.
 
 ```sh
-npm install @resvg/resvg-js
+npm install likokod @resvg/resvg-js
 ```
 
 ```js
 import { writeFile } from 'node:fs/promises'
 import { Resvg } from '@resvg/resvg-js'
-import { generateAvatar } from './likokod.mjs'
+import { generateAvatar } from 'likokod'
 
 const svg = generateAvatar({ seed: 'user-42', size: 512, frame: 'transparent' })
 const png = new Resvg(svg, { font: { loadSystemFonts: false } }).render().asPng()
@@ -119,4 +123,4 @@ await writeFile('avatar.png', png)
 
 - Лицензия 0BSD действует для всего кода проекта, включая демо, скрипты сборки и тесты, а также для созданных для проекта иконок интерфейса. [Текст лицензии](LICENSE)
 - Рисунки персонажей, включая `preview.png`, и созданные генератором аватарки SVG и PNG доступны по CC0 1.0. [Текст CC0](LICENSE-ARTWORK)
-- Встроенный шрифт Manrope распространяется по SIL Open Font License 1.1. [Текст лицензии Manrope](src/assets/manrope.OFL.txt)
+- В демо используется шрифт Manrope под SIL Open Font License 1.1. [Текст лицензии Manrope](https://github.com/mryasov-als/likokod/blob/master/src/assets/manrope.OFL.txt)
