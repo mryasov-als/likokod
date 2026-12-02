@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6f1">
+  <meta name="description" content="Создайте аватарку с ключом, настройте палитру и скачайте SVG.">
+  <title>Ликокод — генератор SVG-аватарок</title>
+  <!-- Шрифт Manrope
+%%FONT_LICENSE%%
+  -->
+  <style>
+%%CSS%%
+  </style>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="sprite" aria-hidden="true">
+    <defs>
+      <symbol id="i-brand" viewBox="0 0 32 32">
+        <path d="M16 3.5c1.3 0 2.3 1 3 2.1l2.2 3.3 3.9 1.2c3.7 1.2 4.3 4 1.9 6.6l-2.7 2.9.2 4.1c.2 3.8-2.4 5-5.3 3.6L16 25.8l-3.4 1.5c-2.9 1.4-5.5.2-5.3-3.6l.2-4.1-2.7-2.9c-2.4-2.6-1.8-5.4 1.9-6.6l3.9-1.2 2.2-3.3c.7-1.1 1.9-2.1 3.2-2.1Z" fill="#fff4a9" stroke="none"/>
+        <path d="M12 14.4v2.1m8-2.1v2.1m-6.1 3c1.3 1.1 2.9 1.1 4.2 0" stroke="#382483" stroke-width="1.7" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="i-sparkle" viewBox="0 0 24 24"><path d="M12 2.5c.9 5.5 3 7.6 9.5 9.5-6.5 1.9-8.6 4-9.5 9.5C11.1 16 9 13.9 2.5 12 9 10.1 11.1 8 12 2.5Z"/></symbol>
+      <symbol id="i-key" viewBox="0 0 24 24"><circle cx="8.3" cy="9.8" r="4.1"/><path d="M12 11.5l8 4.3m-4-2.1 1.3-2.3m.8 3.3 1.2-2.1"/></symbol>
+      <symbol id="i-rounded" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="5"/></symbol>
+      <symbol id="i-circle" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/></symbol>
+      <symbol id="i-square" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="1"/></symbol>
+      <symbol id="i-transparent" viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2" stroke-dasharray="2.5 3"/><path d="M8.5 15.5l7-7"/></symbol>
+      <symbol id="i-die" viewBox="0 0 24 24"><rect x="4.2" y="4.2" width="15.6" height="15.6" rx="3.5" transform="rotate(-12 12 12)"/><path d="M8.4 9.6h.01M12 12h.01m3.6 2.4h.01" stroke-width="2.6"/></symbol>
+      <symbol id="i-arrow-down" viewBox="0 0 24 24"><path d="M12 4v12m-4.5-4.5L12 16l4.5-4.5M5 19.5h14"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24"><path d="m7.5 9.5 4.5 4.9 4.5-4.9"/></symbol>
+      <symbol id="i-copy" viewBox="0 0 24 24"><rect x="8" y="8" width="12" height="12" rx="2"/><path d="M15.5 8V6a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2v7.5a2 2 0 0 0 2 2h2"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+      <symbol id="i-code" viewBox="0 0 24 24"><path d="m8 7-5 5 5 5m8-10 5 5-5 5m-2.2-12-3.6 14"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19.5 11.5a7.5 7.5 0 0 0-13-5L4 9m0-4v4h4m-3.5 3.5a7.5 7.5 0 0 0 13 5l2.5-2.5m-4 0h4v4"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12m-12 0L18 6"/></symbol>
+      <symbol id="i-crop" viewBox="0 0 24 24"><path d="M10 4H4v6m10-6h6v6M4 14v6h6m10-6v6h-6"/></symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" href="#workshop">К генератору</a>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#top">
+        <span class="brand-symbol"><svg aria-hidden="true" viewBox="0 0 32 32"><use href="#i-brand"/></svg></span>
+        <span>Ликокод</span>
+      </a>
+      <a class="button header-link" href="#integration">
+        <svg class="icon" aria-hidden="true"><use href="#i-code"/></svg>
+        <span>Как подключить</span>
+        <svg class="icon header-chevron" aria-hidden="true"><use href="#i-chev"/></svg>
+      </a>
+    </div>
+  </header>
+
+  <main id="top" class="shell">
+    <section class="intro" aria-labelledby="intro-title">
+      <h1 id="intro-title">Аватарки<br><span>с характером.</span></h1>
+      <p>222 персонажа в 12 семействах. Выберите героя, настройте мимику и скачайте SVG.</p>
+    </section>
+
+    <div class="workshop" id="workshop">
+      <section class="preview" aria-labelledby="preview-title">
+        <div class="stage">
+          <h2 class="stage-label" id="preview-title" tabindex="-1">
+            <svg class="icon" aria-hidden="true"><use href="#i-crop"/></svg>
+            Предпросмотр
+          </h2>
+          <button type="button" class="button mobile-shuffle" id="shuffle-mobile" aria-label="Случайная аватарка">
+            <svg class="icon" aria-hidden="true"><use href="#i-die"/></svg>
+            Случайная
+          </button>
+          <div class="stage-decoration" aria-hidden="true">
+            <svg class="decoration-one icon"><use href="#i-sparkle"/></svg>
+            <svg class="decoration-two icon"><use href="#i-sparkle"/></svg>
+            <svg class="decoration-three icon"><use href="#i-sparkle"/></svg>
+          </div>
+          <div class="art">
+            <i class="art-corner art-corner-tl" aria-hidden="true"></i>
+            <i class="art-corner art-corner-tr" aria-hidden="true"></i>
+            <i class="art-corner art-corner-bl" aria-hidden="true"></i>
+            <i class="art-corner art-corner-br" aria-hidden="true"></i>
+            <img id="avatar" width="256" height="256" alt="">
+          </div>
+          <div class="stage-size" aria-label="Размер 256 на 256 пикселей">256 × 256</div>
+        </div>
+        <div class="export-bar">
+          <div class="avatar-information">
+            <span class="output-type">SVG</span>
+            <strong id="avatar-name"></strong>
+          </div>
+          <div class="export-actions">
+            <button class="button button-copy" id="copy-svg" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-copy"/></svg>
+              <span>Копировать SVG</span>
+            </button>
+            <button class="button button-download" id="download-svg" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+              <span>Скачать SVG</span>
+            </button>
+            <button class="button button-download-png" id="download-png" type="button">
+              <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+              <span>Скачать PNG</span>
+            </button>
+            <span id="export-status" class="export-status" role="status"></span>
+          </div>
+        </div>
+      </section>
+
+      <form class="controls" aria-labelledby="controls-title" autocomplete="off">
+        <h2 id="controls-title">Настройки</h2>
+
+        <div class="control-duo">
+          <div class="select-field">
+            <label for="kind">Семейство</label>
+            <select id="kind" name="kind"><option value="auto">Все семейства</option></select>
+          </div>
+          <div class="select-field">
+            <label for="character">Персонаж</label>
+            <select id="character" name="character">
+              <option value="auto">Случайный</option>
+            </select>
+          </div>
+        </div>
+        <div class="control-duo">
+          <div class="select-field">
+            <label for="mood">Мимика</label>
+            <select id="mood" name="mood">
+              <option value="auto">Любая</option>
+              <option value="smile">Улыбка</option>
+              <option value="wink">Подмигивание</option>
+              <option value="sleepy">Сонная</option>
+              <option value="surprised">Удивлённая</option>
+              <option value="grumpy">Сердитая</option>
+            </select>
+          </div>
+          <div class="key-field">
+            <label for="avatar-key">Ключ</label>
+            <div class="key-entry">
+              <svg class="icon" aria-hidden="true"><use href="#i-key"/></svg>
+              <input type="text" name="seed" id="avatar-key" value="liko-1991" autocomplete="off" autocorrect="off" autocapitalize="none" spellcheck="false" enterkeyhint="done">
+            </div>
+          </div>
+        </div>
+
+        <fieldset class="palette-field">
+          <legend>Палитра <span id="palette-name" aria-hidden="true">Авто</span></legend>
+          <div class="palette-row">
+            <input class="visually-hidden" type="radio" name="palette" id="palette-auto" value="auto" checked>
+            <label for="palette-auto" title="Авто" data-name="Авто"><span class="swatch rainbow"></span><span class="visually-hidden">Авто</span></label>
+            <input class="visually-hidden" type="radio" name="palette" id="palette-apricot" value="apricot">
+            <label for="palette-apricot" title="Абрикос" data-name="Абрикос"><span class="swatch" style="--swatch:#ffad71"></span><span class="visually-hidden">Абрикос</span></label>
+            <input class="visually-hidden" type="radio" name="palette" id="palette-lime" value="lime">
+            <label for="palette-lime" title="Лайм" data-name="Лайм"><span class="swatch" style="--swatch:#c6dd69"></span><span class="visually-hidden">Лайм</span></label>
+            <input class="visually-hidden" type="radio" name="palette" id="palette-lilac" value="lilac">
+            <label for="palette-lilac" title="Сирень" data-name="Сирень"><span class="swatch" style="--swatch:#b8a5fc"></span><span class="visually-hidden">Сирень</span></label>
+            <input class="visually-hidden" type="radio" name="palette" id="palette-lagoon" value="lagoon">
+            <label for="palette-lagoon" title="Лагуна" data-name="Лагуна"><span class="swatch" style="--swatch:#79d6c0"></span><span class="visually-hidden">Лагуна</span></label>
+            <input class="visually-hidden" type="radio" name="palette" id="palette-rose" value="rose">
+            <label for="palette-rose" title="Роза" data-name="Роза"><span class="swatch" style="--swatch:#f5a7c8"></span><span class="visually-hidden">Роза</span></label>
+            <input class="visually-hidden" type="radio" name="palette" id="palette-sky" value="sky">
+            <label for="palette-sky" title="Небо" data-name="Небо"><span class="swatch" style="--swatch:#84bded"></span><span class="visually-hidden">Небо</span></label>
+            <input class="visually-hidden" type="radio" name="palette" id="palette-honey" value="honey">
+            <label for="palette-honey" title="Мёд" data-name="Мёд"><span class="swatch" style="--swatch:#efc858"></span><span class="visually-hidden">Мёд</span></label>
+            <input class="visually-hidden" type="radio" name="palette" id="palette-graphite" value="graphite">
+            <label for="palette-graphite" title="Графит" data-name="Графит"><span class="swatch" style="--swatch:#9faebd"></span><span class="visually-hidden">Графит</span></label>
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>Фон</legend>
+          <div class="choice-row frame-row">
+            <input class="visually-hidden" type="radio" name="frame" id="frame-rounded" value="rounded" checked>
+            <label for="frame-rounded"><svg class="icon" aria-hidden="true"><use href="#i-rounded"/></svg>Скруглить</label>
+            <input class="visually-hidden" type="radio" name="frame" id="frame-circle" value="circle">
+            <label for="frame-circle"><svg class="icon" aria-hidden="true"><use href="#i-circle"/></svg>Круг</label>
+            <input class="visually-hidden" type="radio" name="frame" id="frame-square" value="square">
+            <label for="frame-square"><svg class="icon" aria-hidden="true"><use href="#i-square"/></svg>Квадрат</label>
+            <input class="visually-hidden" type="radio" name="frame" id="frame-transparent" value="transparent">
+            <label for="frame-transparent"><svg class="icon" aria-hidden="true"><use href="#i-transparent"/></svg>Без фона</label>
+          </div>
+        </fieldset>
+
+        <button type="button" class="button button-shuffle" id="shuffle">
+          <svg class="icon" aria-hidden="true"><use href="#i-die"/></svg>
+          Случайная аватарка
+        </button>
+      </form>
+    </div>
+    <noscript><p class="noscript">Включите JavaScript в браузере, чтобы собирать аватарки и скачивать SVG.</p></noscript>
+    <p class="visually-hidden" id="activity" role="status"></p>
+
+    <section class="gallery-section" aria-labelledby="gallery-title">
+      <div class="section-heading">
+        <div class="gallery-title">
+          <h2 id="gallery-title">Галерея</h2>
+          <span id="gallery-count" role="status"></span>
+        </div>
+        <div class="gallery-actions">
+          <button type="button" class="button secondary-button" id="toggle-catalog" aria-controls="gallery">Весь каталог</button>
+          <button type="button" class="button secondary-button" id="refresh-gallery">
+            <svg class="icon" aria-hidden="true"><use href="#i-refresh"/></svg>
+            Ещё варианты
+          </button>
+        </div>
+      </div>
+      <search class="catalog-search" aria-label="Поиск по каталогу">
+        <div class="select-field">
+          <label for="catalog-query">Поиск персонажа</label>
+          <input id="catalog-query" type="search" name="q" placeholder="Например, енот" autocomplete="off">
+        </div>
+        <div class="select-field">
+          <label for="catalog-kind">Фильтр по семейству</label>
+          <select id="catalog-kind" name="family"><option value="auto">Все семейства</option></select>
+        </div>
+      </search>
+      <div id="gallery"></div>
+    </section>
+
+    <section class="integration" id="integration" aria-labelledby="integration-title">
+      <div class="integration-intro">
+        <h2 id="integration-title">Как подключить</h2>
+        <p>Добавьте файл <code>likokod.mjs</code> в проект и вызовите <code>generateAvatar()</code>. Модуль работает в браузере и Node.js без зависимостей.</p>
+        <button type="button" class="button button-download" id="download-module">
+          <svg class="icon" aria-hidden="true"><use href="#i-arrow-down"/></svg>
+          Скачать модуль
+        </button>
+      </div>
+      <div class="integration-code">
+        <pre tabindex="0" aria-label="Пример JavaScript"><code><span class="code-keyword">import</span> { generateAvatar } <span class="code-keyword">from</span> <span class="code-string">'./likokod.mjs'</span>;
+
+<span class="code-keyword">const</span> svg = <span class="code-function">generateAvatar</span>({
+  seed: <span class="code-string">'user-42'</span>,
+  character: <span class="code-string">'triceratops'</span>,
+  mood: <span class="code-string">'wink'</span>,
+  palette: <span class="code-string">'lime'</span>,
+  frame: <span class="code-string">'circle'</span>,
+  size: <span class="code-number">128</span>
+});</code></pre>
+        <details>
+          <summary>Параметры генератора</summary>
+          <dl>
+            <dt><code>seed</code></dt><dd>Строка или конечное число. Значение по умолчанию <code>'ликокод'</code>.</dd>
+            <dt><code>kind</code></dt><dd><code>'auto'</code> или идентификатор семейства из <code>listFamilies()</code>.</dd>
+            <dt><code>character</code></dt><dd><code>'auto'</code> или идентификатор из <code>listCharacters()</code>. Семейство можно указать явно или определить по персонажу.</dd>
+            <dt><code>mood</code></dt><dd><code>'auto'</code>, <code>'smile'</code>, <code>'wink'</code>, <code>'sleepy'</code>, <code>'surprised'</code>, <code>'grumpy'</code>.</dd>
+            <dt><code>palette</code></dt><dd><code>'auto'</code>, <code>'apricot'</code>, <code>'lime'</code>, <code>'lilac'</code>, <code>'lagoon'</code>, <code>'rose'</code>, <code>'sky'</code>, <code>'honey'</code>, <code>'graphite'</code>.</dd>
+            <dt><code>frame</code></dt><dd><code>'rounded'</code>, <code>'circle'</code>, <code>'square'</code>, <code>'transparent'</code>.</dd>
+            <dt><code>size</code></dt><dd>Целое число от 1 до 4096. По умолчанию 256.</dd>
+          </dl>
+          <p><code>generateAvatar()</code> возвращает строку SVG. <code>createAvatar()</code> также возвращает имя персонажа и выбранные настройки.</p>
+        </details>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="source-dialog" id="source-dialog" aria-labelledby="source-title">
+    <div class="section-heading">
+      <h2 id="source-title">Код SVG</h2>
+      <form method="dialog">
+        <button type="submit" class="button dialog-close" aria-label="Закрыть"><svg class="icon" aria-hidden="true"><use href="#i-close"/></svg></button>
+      </form>
+    </div>
+    <label class="visually-hidden" for="source-code">Код аватарки</label>
+    <textarea id="source-code" readonly spellcheck="false"></textarea>
+    <p>Скопируйте выделенный код.</p>
+  </dialog>
+
+  <script type="module" id="demo-module">
+%%JAVASCRIPT%%
+  </script>
+</body>
+</html>
