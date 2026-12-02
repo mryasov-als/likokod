@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict';
 import { existsSync } from 'node:fs';
-import { mkdtemp, readFile, readdir, rmdir, unlink } from 'node:fs/promises';
+import { mkdtemp, readFile, readdir, rmdir, unlink, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join, sep } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
@@ -8,7 +8,9 @@ import puppeteer from 'puppeteer-core';
 import { createAvatar, generateAvatar, listCharacters } from '../likokod.mjs';
 
 const demo = new URL('../index.html', import.meta.url);
+const classicScript = new URL('../likokod.js', import.meta.url);
 assert.ok(existsSync(demo), 'Должен существовать автономный HTML-файл');
+assert.ok(existsSync(classicScript), 'Должна существовать сборка для обычного тега script');
 
 const featurePrefix = '--disable-features=';
 const required = ['AutofillAiWalletPrivatePasses', 'AutofillAmbientAutofill'];
@@ -237,7 +239,60 @@ try {
   assert.equal(await page.evaluate(() => location.hash), '#integration');
   const module = await download('#download-module');
   assert.equal(module.filename, 'likokod.mjs');
-  assert.equal(module.bytes.toString('utf8').trim(), (await readFile(new URL('../likokod.mjs', import.meta.url), 'utf8')).trim());
+  const moduleSource = module.bytes.toString('utf8');
+  assert.equal(moduleSource.trim(), (await readFile(new URL('../likokod.mjs', import.meta.url), 'utf8')).trim());
+  const browserApiPng = await page.evaluate(async source => {
+    const moduleUrl = URL.createObjectURL(new Blob([source], { type: 'text/javascript' }));
+    try {
+      const { generateAvatarPng } = await import(moduleUrl);
+      const png = await generateAvatarPng({ seed: 'profile-42', character: 'triceratops', size: 384, frame: 'transparent' });
+      const image = await createImageBitmap(png);
+      const canvas = document.createElement('canvas');
+      canvas.width = image.width;
+      canvas.height = image.height;
+      const context = canvas.getContext('2d');
+      context.drawImage(image, 0, 0);
+      image.close();
+      return {
+        type: png.type,
+        width: canvas.width,
+        height: canvas.height,
+        cornerAlpha: context.getImageData(0, 0, 1, 1).data[3],
+        centerAlpha: context.getImageData(192, 192, 1, 1).data[3]
+      };
+    } finally {
+      URL.revokeObjectURL(moduleUrl);
+    }
+  }, moduleSource);
+  assert.deepEqual(browserApiPng, { type: 'image/png', width: 384, height: 384, cornerAlpha: 0, centerAlpha: 255 });
+
+  const classicPage = await browser.newPage();
+  await classicPage.setOfflineMode(true);
+  const classicOptions = { seed: 'classic-user-42', character: 'toucan', frame: 'transparent', size: 192 };
+  const moduleExports = await import('../likokod.mjs');
+  for (const [index, policy] of ['', "img-src 'self' data:", "img-src 'self' blob:"].entries()) {
+    const classicFixture = new URL('classic-' + index + '.html', downloads);
+    const policyTag = policy ? '<meta http-equiv="Content-Security-Policy" content="' + policy + '">' : '';
+    await writeFile(classicFixture, '<!doctype html><meta charset="utf-8">' + policyTag +
+      '<script src="' + classicScript.href + '"></script>');
+    await classicPage.goto(classicFixture.href);
+    const classicResult = await classicPage.evaluate(async options => {
+      const { Likokod } = window;
+      const png = await Likokod.generateAvatarPng(options);
+      const header = new DataView(await png.arrayBuffer());
+      return {
+        names: Object.keys(Likokod).sort(),
+        svg: Likokod.generateAvatar(options),
+        png: { type: png.type, width: header.getUint32(16), height: header.getUint32(20) }
+      };
+    }, classicOptions).catch(cause => {
+      throw new Error('Не удалось получить PNG при политике ' + (policy || 'по умолчанию'), { cause });
+    });
+    assert.deepEqual(classicResult.names, Object.keys(moduleExports).sort());
+    assert.equal(classicResult.svg, generateAvatar(classicOptions));
+    assert.deepEqual(classicResult.png, { type: 'image/png', width: 192, height: 192 }, policy);
+  }
+  await classicPage.close();
 
   // Проверяем валидную геометрию, прогоняя все варианты через SVG-парсер и декодер Chrome.
   const variants = listCharacters().flatMap(({ id: character }, seed) =>

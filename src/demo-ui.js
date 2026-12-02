@@ -44,10 +44,6 @@ function readSettings() {
   };
 }
 
-function toImageUrl(svg) {
-  return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
-}
-
 function randomKey() {
   const values = crypto.getRandomValues(new Uint32Array(2));
   return Array.from(values, value => value.toString(36).padStart(7, '0')).join('-');
@@ -197,19 +193,7 @@ function avatarFilename({ character, svg }, extension) {
 async function downloadPng() {
   const avatar = currentAvatar;
   try {
-    const image = new Image();
-    image.src = toImageUrl(avatar.svg);
-    await image.decode();
-
-    const canvas = document.createElement('canvas');
-    canvas.width = image.naturalWidth;
-    canvas.height = image.naturalHeight;
-    const context = canvas.getContext('2d');
-    if (!context) throw new Error('Контекст рисования недоступен');
-    context.drawImage(image, 0, 0);
-
-    const png = await new Promise(resolve => canvas.toBlob(resolve, 'image/png'));
-    if (!png) throw new Error('Не удалось сформировать PNG');
+    const png = await rasterizeAvatarPng(avatar.svg);
     saveFile(png, avatarFilename(avatar, 'png'));
   } catch {
     reportExport('Не удалось создать PNG. Попробуйте ещё раз.');

@@ -238,6 +238,25 @@
   size: <span class="code-number">128</span>
 });</code></pre>
         <details>
+          <summary>Подключить обычным тегом script</summary>
+          <p>Файл <code>likokod.js</code> лежит рядом с <code>index.html</code> в репозитории. Функции доступны через <code>window.Likokod</code>.</p>
+          <pre tabindex="0" aria-label="Пример подключения обычным тегом script"><code>&lt;script src=<span class="code-string">"./likokod.js"</span>&gt;&lt;/script&gt;
+&lt;script&gt;
+  <span class="code-keyword">const</span> svg = Likokod.<span class="code-function">generateAvatar</span>({ seed: <span class="code-string">'user-42'</span> });
+&lt;/script&gt;</code></pre>
+        </details>
+        <details>
+          <summary>Получить PNG через JavaScript</summary>
+          <p>В браузере <code>generateAvatarPng()</code> возвращает <code>Blob</code> с PNG.</p>
+          <pre tabindex="0" aria-label="Пример получения PNG"><code><span class="code-keyword">import</span> { generateAvatarPng } <span class="code-keyword">from</span> <span class="code-string">'./likokod.mjs'</span>;
+
+<span class="code-keyword">const</span> png = <span class="code-keyword">await</span> <span class="code-function">generateAvatarPng</span>({
+  seed: <span class="code-string">'user-42'</span>,
+  size: <span class="code-number">512</span>,
+  frame: <span class="code-string">'transparent'</span>
+});</code></pre>
+        </details>
+        <details>
           <summary>Параметры генератора</summary>
           <dl>
             <dt><code>seed</code></dt><dd>Строка или конечное число. Значение по умолчанию <code>'ликокод'</code>.</dd>
