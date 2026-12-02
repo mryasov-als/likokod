@@ -2,6 +2,8 @@
 
 Генератор SVG-аватарок по ключу. В каталоге 222 персонажа из 12 семейств, пять вариантов мимики, восемь палитр и четыре формы фона.
 
+**[Открыть демо](https://mryasov-als.github.io/likokod/)**
+
 ![Примеры аватарок из каталога](preview.png)
 
 ## Демо
@@ -112,18 +114,6 @@ await writeFile('avatar.png', png)
 Исходники генератора и демо находятся в `src/`, данные новых семейств в `src/catalog/`. Команда `npm run build` собирает `index.html`, `likokod.js` и `likokod.mjs`. Команда `npm test` проверяет каталог и генерацию. Для этих команд достаточно Node.js.
 
 Для браузерной проверки выполните `npm ci --include=dev` и `npm run test:browser`. На Windows скрипт по умолчанию ищет Chrome в стандартной папке. Если браузер установлен в другом месте, укажите путь к исполняемому файлу в переменной `LIKOKOD_CHROME_PATH`.
-
-## Публикация демо на GitHub Pages
-
-Готовый `index.html` уже находится в корне. Файл `.nojekyll` позволяет GitHub Pages опубликовать его как обычную статическую страницу.
-
-1. Отправьте ветку `master` в публичный репозиторий. [mryasov-als/likokod](https://github.com/mryasov-als/likokod)
-2. В репозитории откройте **Settings → Pages**. Выберите **Deploy from a branch**, ветку `master` и папку `/ (root)`, затем нажмите **Save**. [Инструкция GitHub Pages](https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site)
-3. После публикации скопируйте адрес из **Settings → Pages → Visit site**. Вставьте его в поле **About → Website** на главной странице репозитория. Ссылку также можно поставить под названием проекта в README.
-
-```md
-[Открыть демо](https://mryasov-als.github.io/likokod/)
-```
 
 ## Лицензии
 
